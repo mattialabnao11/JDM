@@ -62,6 +62,21 @@ const Api = (() => {
   };
 })();
 
+// Keep-alive per Render: ogni 10 minuti pinga /api/health, così il piano gratis
+// non manda in sleep il servizio. Parte quando la pagina viene caricata e si
+// ferma da solo quando l'utente chiude il browser o l'app desktop.
+(function keepAlive() {
+  const PING_MS = 10 * 60 * 1000; // 10 minuti
+  async function ping() {
+    const server = Api.getServer();
+    if (!server) return;
+    try {
+      await fetch(server + '/api/health', { cache: 'no-store' });
+    } catch (_) { /* silenzioso: se la rete è giù, riproviamo fra 10 min */ }
+  }
+  setInterval(ping, PING_MS);
+})();
+
 // Espone un helper di formattazione valuta
 function fmtEur(v) {
   const n = Number(v || 0);

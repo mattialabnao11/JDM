@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDM — Direttore</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">J</div>
+      <div>JDM Concessionario — Direttore</div>
+    </div>
+    <div class="user">
+      <span id="user-name"></span>
+      <button class="btn-ghost" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tab-row">
+      <div class="tab active" data-tab="overview">Panoramica</div>
+      <div class="tab" data-tab="sales">Tutte le vendite</div>
+      <div class="tab" data-tab="catalog">Listino</div>
+      <div class="tab" data-tab="employees">Dipendenti</div>
+      <div class="tab" data-tab="new">Registra vendita</div>
+    </div>
+
+    <!-- Panoramica -->
+    <section id="tab-overview">
+      <div id="kpi-row" class="grid-4"></div>
+      <div class="card" style="margin-top: 18px;">
+        <h2>Classifica venditori</h2>
+        <div id="ranking"></div>
+      </div>
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <h2>Auto più vendute (top 10)</h2>
+          <div id="top-cars"></div>
+        </div>
+        <div class="card">
+          <h2>Vendite ultimi 30 giorni</h2>
+          <div id="by-day"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutte le vendite -->
+    <section id="tab-sales" class="hidden">
+      <div class="card">
+        <h2>Tutte le vendite</h2>
+        <div class="row" style="margin-bottom: 12px;">
+          <select id="filter-employee"><option value="">Tutti i dipendenti</option></select>
+          <input id="filter-from" type="text" placeholder="Da (YYYY-MM-DD)" />
+          <input id="filter-to" type="text" placeholder="A (YYYY-MM-DD)" />
+          <button id="filter-btn" class="btn-secondary">Filtra</button>
+        </div>
+        <div id="sales-list"></div>
+      </div>
+    </section>
+
+    <!-- Listino auto -->
+    <section id="tab-catalog" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="car-form-title">Aggiungi auto al listino</h2>
+          <div id="car-alert" class="alert hidden"></div>
+          <form id="car-form">
+            <input type="hidden" id="car-id" />
+            <div class="field">
+              <label>Modello</label>
+              <input id="car-model" type="text" required placeholder="es. Nissan Skyline GT-R" />
+            </div>
+            <div class="field">
+              <label>Prezzo (€)</label>
+              <input id="car-price" type="number" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label>Note (opzionale)</label>
+              <textarea id="car-notes" rows="2" placeholder="..."></textarea>
+            </div>
+            <div class="row">
+              <button type="submit" id="car-save-btn">Salva</button>
+              <button type="button" class="btn-secondary" id="car-cancel-btn">Annulla</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Listino attuale</h2>
+          <div class="row" style="margin-bottom: 12px;">
+            <input id="car-search" type="search" placeholder="Cerca modello…" />
+            <label style="margin-bottom: 0;">
+              <input type="checkbox" id="car-show-inactive" /> mostra disattivate
+            </label>
+          </div>
+          <div id="catalog-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dipendenti -->
+    <section id="tab-employees" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Crea nuovo utente</h2>
+          <div id="create-alert" class="alert hidden"></div>
+          <form id="create-user-form">
+            <div class="field">
+              <label>Nome completo</label>
+              <input id="new-full-name" type="text" required />
+            </div>
+            <div class="field">
+              <label>Username</label>
+              <input id="new-username" type="text" required />
+            </div>
+            <div class="field">
+              <label>Password (min 6 caratteri)</label>
+              <input id="new-password" type="text" required />
+            </div>
+            <div class="field">
+              <label>Ruolo</label>
+              <select id="new-role">
+                <option value="employee">Dipendente</option>
+                <option value="director">Direttore</option>
+                <option value="staffer">Staffer (audit omaggi)</option>
+              </select>
+            </div>
+            <button type="submit">Crea utente</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Utenti esistenti</h2>
+          <div id="users-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registra vendita (il direttore può anche registrare) -->
+    <section id="tab-new" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Screenshot</h2>
+          <p style="color: var(--muted); margin-top: 0;">
+            Incolla (Ctrl+V), trascina, carica l'immagine o cattura dall'app desktop.
+          </p>
+          <div id="drop" class="drop-zone">
+            <div>📷 Incolla / trascina / carica</div>
+            <small>Dopo aver caricato l'immagine, trascina un rettangolo sulla finestra POS</small>
+            <input id="file-input" type="file" accept="image/*" class="hidden" />
+          </div>
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn-secondary" id="paste-btn">Incolla da appunti</button>
+            <button id="capture-btn" class="hidden">Cattura schermata</button>
+            <div class="spacer"></div>
+            <button class="btn-ghost" id="clear-btn">Pulisci</button>
+          </div>
+          <div id="preview" style="margin-top: 12px;"></div>
+          <div class="row hidden" id="ocr-actions" style="margin-top: 12px;">
+            <button id="ocr-crop-btn" disabled>Leggi selezione</button>
+            <button class="btn-secondary" id="ocr-full-btn">Leggi tutto</button>
+            <div class="spacer"></div>
+            <small style="color: var(--muted);">Consigliato: ritaglia solo la finestra POS.</small>
+          </div>
+          <div id="ocr-status" class="alert info hidden" style="margin-top: 10px;"></div>
+          <div class="progress hidden" id="ocr-progress"><span></span></div>
+        </div>
+        <div class="card">
+          <h2>2. Dati vendita</h2>
+          <div id="save-alert" class="alert hidden"></div>
+          <form id="sale-form">
+            <div class="field"><label>Acquirente</label><input id="buyer" type="text" required /></div>
+            <div class="field"><label>Prezzo (€)</label><input id="value" type="number" min="0" step="1" required /></div>
+            <div class="field"><label>Auto</label><input id="car" type="text" required /></div>
+            <div class="field"><label>Note</label><textarea id="notes" rows="2"></textarea></div>
+            <div class="row">
+              <button type="submit" id="save-btn">Salva vendita</button>
+              <button type="button" class="btn-secondary" id="reset-btn">Svuota</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/cropper.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

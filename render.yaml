@@ -1,0 +1,21 @@
+# Blueprint Render per JDM Concessionario.
+# Dopo aver caricato il progetto su un repo (GitHub/GitLab), vai su
+# https://dashboard.render.com/blueprints, clicca "New Blueprint Instance"
+# e seleziona il repo: Render legge questo file e crea il servizio da solo.
+
+services:
+  - type: web
+    name: jdm-concessionario
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false        # da impostare a mano nel dashboard Render con la connection string Neon
+      - key: JWT_SECRET
+        generateValue: true  # Render genera una chiave casuale
+      - key: NODE_VERSION
+        value: 20

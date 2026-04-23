@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDM — Staff</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">J</div>
+      <div>JDM Concessionario — Staff</div>
+    </div>
+    <div class="user">
+      <span id="user-name"></span>
+      <button class="btn-ghost" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Omaggi e vendite a prezzo 0 $</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        Registro di tutte le auto cedute a titolo gratuito da qualunque dipendente.
+      </p>
+      <div class="grid-3" id="kpi-row" style="margin-bottom: 14px;"></div>
+      <div class="row" style="margin-bottom: 12px;">
+        <select id="filter-employee"><option value="">Tutti i dipendenti</option></select>
+        <input id="filter-from" type="text" placeholder="Da (YYYY-MM-DD)" />
+        <input id="filter-to" type="text" placeholder="A (YYYY-MM-DD)" />
+        <button id="filter-btn" class="btn-secondary">Filtra</button>
+      </div>
+      <div id="sales-list"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

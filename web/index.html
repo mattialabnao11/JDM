@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDM Concessionario — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand" style="margin-bottom: 18px;">
+        <div class="logo">J</div>
+        <div>
+          <div>JDM Concessionario</div>
+          <small style="color: var(--muted); font-weight: 400;">Gestione vendite</small>
+        </div>
+      </div>
+
+      <h1>Accedi</h1>
+      <p class="subtitle">Entra con le tue credenziali per registrare e consultare le vendite.</p>
+
+      <div id="alert" class="alert error hidden"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="field" id="server-field" style="display:none;">
+          <label for="server">URL server</label>
+          <input id="server" type="text" placeholder="https://tuo-server.it" />
+          <small style="color: var(--muted);">Solo per app desktop</small>
+        </div>
+        <button type="submit" id="login-btn" style="width: 100%;">Accedi</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

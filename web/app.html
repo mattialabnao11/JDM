@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDM — Dipendente</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">J</div>
+      <div>JDM Concessionario</div>
+    </div>
+    <div class="user">
+      <span id="user-name"></span>
+      <button class="btn-ghost" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tab-row">
+      <div class="tab active" data-tab="new">Nuova vendita</div>
+      <div class="tab" data-tab="history">Le mie vendite</div>
+      <div class="tab" data-tab="catalog">Listino</div>
+    </div>
+
+    <!-- TAB: Nuova vendita -->
+    <section id="tab-new">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Screenshot della vendita</h2>
+          <p style="color: var(--muted); margin-top: 0;">
+            Scatta lo screen nel gioco, poi <strong>incolla con Ctrl+V</strong>, trascinalo qui, o clicca per caricare.
+            Se sei nell'app desktop, premi il tasto <strong>Cattura schermata</strong>.
+          </p>
+
+          <div id="drop" class="drop-zone">
+            <div>📷 Incolla / trascina / carica l'immagine</div>
+            <small>Dopo aver caricato l'immagine, trascina un rettangolo sulla finestra POS</small>
+            <input id="file-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn-secondary" id="paste-btn">Incolla da appunti</button>
+            <button id="capture-btn" class="hidden">Cattura schermata</button>
+            <div class="spacer"></div>
+            <button class="btn-ghost" id="clear-btn">Pulisci</button>
+          </div>
+
+          <div id="preview" style="margin-top: 12px;"></div>
+
+          <div class="row hidden" id="ocr-actions" style="margin-top: 12px;">
+            <button id="ocr-crop-btn" disabled>Leggi selezione</button>
+            <button class="btn-secondary" id="ocr-full-btn">Leggi tutto</button>
+            <div class="spacer"></div>
+            <small style="color: var(--muted);">Consigliato: ritaglia solo la finestra POS.</small>
+          </div>
+
+          <div id="ocr-status" class="alert info hidden" style="margin-top: 10px;"></div>
+          <div class="progress hidden" id="ocr-progress"><span></span></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Controlla i dati e salva</h2>
+          <div id="save-alert" class="alert hidden"></div>
+
+          <form id="sale-form">
+            <div class="field">
+              <label for="buyer">Acquirente</label>
+              <input id="buyer" type="text" required />
+            </div>
+            <div class="field">
+              <label for="value">Prezzo di vendita (€)</label>
+              <input id="value" type="number" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label for="car">Auto venduta</label>
+              <input id="car" type="text" required />
+            </div>
+            <div class="field">
+              <label for="notes">Note (opzionale)</label>
+              <textarea id="notes" rows="2" placeholder="..."></textarea>
+            </div>
+            <div class="row">
+              <button type="submit" id="save-btn">Salva vendita</button>
+              <button type="button" class="btn-secondary" id="reset-btn">Svuota</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: storico -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <h2>Le mie vendite</h2>
+        <div id="my-sales"></div>
+      </div>
+    </section>
+
+    <!-- TAB: listino (sola lettura) -->
+    <section id="tab-catalog" class="hidden">
+      <div class="card">
+        <h2>Listino auto</h2>
+        <div class="row" style="margin-bottom: 12px;">
+          <input id="car-search" type="search" placeholder="Cerca modello…" />
+        </div>
+        <div id="catalog-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/cropper.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
